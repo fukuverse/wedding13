@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Свадебное Приглашение — Влад и Диана (Eco Oak Edition)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Georgia', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            /* Глубокий матовый природный фон: теплый древесно-оливковый оттенок */
+            background: radial-gradient(circle at center, #23291f 0%, #141712 100%);
+            color: #d4cdc3;
+        }
+        .wrapper { width: 100%; max-width: 450px; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px 10px; z-index: 10; }
+        
+        /* ОБНОВЛЕННЫЕ ЯРКИЕ И КРУПНЫЕ ЛЕСНЫЕ ЧАСТИЦЫ */
+        .forest-container { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; }
+        .leaf-particle { 
+            position: absolute; 
+            top: -25px; 
+            pointer-events: none; 
+            animation: ecoFall linear infinite; 
+            color: #a3b899; 
+            opacity: 0;
+            /* Мягкое свечение для заметности */
+            text-shadow: 0 0 8px rgba(212, 205, 195, 0.5); 
+        }
+        @keyframes ecoFall {
+            0% { transform: translateY(0) rotate(0deg) scale(0.7); opacity: 0; }
+            15% { opacity: 0.85; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(105vh) rotate(240deg) scale(1.2); opacity: 0; }
+        }
+
+        .screen { display: none; width: 100%; text-align: center; animation: softFade 0.9s cubic-bezier(0.215, 0.610, 0.355, 1) forwards; }
+        .screen.active { display: flex; flex-direction: column; align-items: center; }
+        @keyframes softFade { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ЭКО-КОНВЕРТ */
+        .envelope-wood {
+            width: 100%; max-width: 360px; background: rgba(30, 36, 27, 0.85); border: 1px solid rgba(212, 205, 195, 0.2);
+            border-radius: 2px; padding: 60px 20px; box-shadow: 0 20px 45px rgba(0,0,0,0.6); margin-bottom: 30px;
+        }
+        .wood-stamp {
+            width: 65px; height: 65px; border-radius: 50%; background: #141712; color: #b8af9e;
+            border: 1px dashed rgba(212, 205, 195, 0.4); display: flex; align-items: center; justify-content: center; margin: 0 auto 30px; font-size: 1.1rem; letter-spacing: 2px;
+        }
+        .envelope-tag { font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 12px; color: #b8af9e; text-transform: uppercase; }
+        .guest-plate { font-size: 2.1rem; margin-bottom: 40px; font-weight: normal; color: #ffffff; font-style: italic; letter-spacing: 1px; }
+        .btn-unwrap {
+            background: transparent; color: #d4cdc3; border: 1px solid #d4cdc3; padding: 14px 38px;
+            font-size: 0.8rem; letter-spacing: 2px; cursor: pointer; text-transform: uppercase; transition: all 0.3s;
+        }
+        .btn-unwrap:hover { background: #d4cdc3; color: #141712; }
+
+        /* КАРТОЧКА ИЗ ПЛОТНОГО КРАФТА */
+        .eco-card {
+            width: 100%; padding: 45px 20px; background: rgba(26, 31, 23, 0.95); border: 1px solid rgba(212, 205, 195, 0.15);
+            border-radius: 4px; box-shadow: 0 30px 60px rgba(0,0,0,0.7); display: flex; flex-direction: column; gap: 35px;
+        }
+        .header-label { font-size: 0.75rem; letter-spacing: 4px; color: #b8af9e; text-transform: uppercase; }
+        .groom-bride { font-size: 2.6rem; font-weight: normal; color: #ffffff; font-style: italic; letter-spacing: 1px; }
+        
+        /* Таймер в деревянной рамке */
+        .timer-box { background: rgba(20, 23, 18, 0.6); padding: 22px 10px; border: 1px solid rgba(212, 205, 195, 0.08); }
+        .timer-head { font-size: 0.75rem; letter-spacing: 2px; color: #b8af9e; text-transform: uppercase; margin-bottom: 15px; }
+        .timer-row { display: flex; justify-content: center; gap: 14px; }
+        .row-cell { display: flex; flex-direction: column; min-width: 45px; }
+        .val { font-size: 1.6rem; font-weight: normal; color: #ffffff; }
+        .lbl { font-size: 0.55rem; color: #b8af9e; opacity: 0.8; margin-top: 6px; letter-spacing: 1.5px; text-transform: uppercase; }
+        .divider { font-size: 1.3rem; color: rgba(212, 205, 195, 0.2); align-self: center; margin-top: -12px; }
+
+        /* Сетка инфо */
+        .eco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .eco-box { padding: 18px 10px; font-size: 0.85rem; background: rgba(20, 23, 18, 0.5); border: 1px solid rgba(212, 205, 195, 0.1); }
+        .eco-box h4 { font-size: 0.7rem; letter-spacing: 2px; margin-bottom: 8px; color: #b8af9e; text-transform: uppercase; }
+        .eco-full { grid-column: span 2; padding: 22px; background: rgba(20, 23, 18, 0.5); border: 1px solid rgba(212, 205, 195, 0.1); }
+        
+        /* Карта */
+        .btn-eco-map {
+            display: inline-block; background: transparent; color: #d4cdc3; border: 1px solid rgba(212, 205, 195, 0.4);
+            padding: 11px 24px; font-size: 0.75rem; margin-top: 14px; text-decoration: none; letter-spacing: 2px; text-transform: uppercase; transition: all 0.2s;
+        }
+        .btn-eco-map:hover { border-color: #d4cdc3; background: rgba(212, 205, 195, 0.05); }
+
+        /* Опрос */
+        .rsvp-wood-block { background: rgba(14, 17, 13, 0.6); border: 1px dashed rgba(212, 205, 195, 0.2); padding: 25px 15px; }
+        .rsvp-wood-title { font-size: 1rem; color: #ffffff; margin-bottom: 6px; font-style: italic; }
+        .rsvp-wood-buttons { display: flex; gap: 15px; justify-content: center; margin-top: 20px; }
+        .wood-btn { padding: 12px 0; cursor: pointer; font-size: 0.75rem; width: 45%; letter-spacing: 2px; text-transform: uppercase; border: none; transition: all 0.2s; }
+        .btn-wood-yes { background: #d4cdc3; color: #141712; font-weight: bold; }
+        .btn-wood-no { background: transparent; color: #d4cdc3; border: 1px solid rgba(212, 205, 195, 0.3); }
+        .btn-wood-no:hover { background: rgba(212, 205, 195, 0.05); }
+        .wood-status { margin-top: 15px; font-size: 0.8rem; display: none; color: #b8af9e; font-style: italic; }
+        .footer-note { font-size: 0.8rem; letter-spacing: 3px; color: #b8af9e; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div class="forest-container" id="forest-space"></div>
+    <div class="wrapper">
+        <!-- Конверт -->
+        <div id="screen-envelope" class="screen active">
+            <div class="envelope-wood">
+                <div class="wood-stamp">W&D</div>
+                <div class="envelope-tag">Wedding Invitation</div>
+                <h1 class="guest-plate">Дорогого Гостя</h1>
+                <button class="btn-unwrap" onclick="unwrapCard()">Открыть</button>
+            </div>
+        </div>
+        <!-- Карточка -->
+        <div id="screen-main" class="screen">
+            <div class="eco-card">
+                <div class="header-label">Приглашение на свадьбу</div>
+                <div class="groom-bride">Влад & Диана</div>
+                <div style="font-size: 0.9rem; line-height: 1.6; opacity: 0.8; font-weight: 300; padding: 0 5px;">
+                    Мы будем бесконечно рады видеть вас среди близких людей, разделяющих с нами начало нашей семейной истории.
+                </div>
+                
+                <!-- Таймер -->
+                <div class="timer-box">
+                    <div class="timer-head">До начала события осталось:</div>
+                    <div class="timer-row">
+                        <div class="row-cell"><span id="eco-d">00</span><span class="lbl">дней</span></div>
+                        <div class="divider">/</div>
+                        <div class="row-cell"><span id="eco-h">00</span><span class="lbl">часов</span></div>
+                        <div class="divider">/</div>
+                        <div class="row-cell"><span id="eco-m">00</span><span class="lbl">минут</span></div>
+                        <div class="divider">/</div>
+                        <div class="row-cell"><span id="eco-s">00</span><span class="lbl">секунд</span></div>
+                    </div>
+                </div>
+
+                <!-- Детали -->
+                <div class="eco-grid">
+                    <div class="eco-box">
+                        <h4>ДАТА СВАДЬБЫ</h4>
+                        <strong>20 сентября</strong><br>2027 года
+                    </div>
+                    <div class="eco-box">
+                        <h4>ТАЙМИНГ ДНЯ</h4>
+                        Никах — 14:00<br>Банкет — 18:00
+                    </div>
+                    <div class="eco-full">
+                        <h4>МЕСТО ПРОВЕДЕНИЯ</h4>
+                        Свадебный зал «Жемчужина»<br><span style="font-size: 0.8rem; opacity: 0.6;">ул. Навои 12, Ташкент</span><br>
+                        <a href="https://maps.google.com" target="_blank" class="btn-eco-map">Смотреть карту</a>
+                    </div>
+                </div>
+
+                <!-- RSVP -->
+                <div class="rsvp-wood-block">
+                    <div class="rsvp-wood-title">Подтвердите своё присутствие</div>
+                    <p style="font-size: 0.75rem; opacity: 0.6; letter-spacing: 0.5px;">Просим дать ответ до 1 сентября</p>
+                    <div class="rsvp-wood-buttons">
+                        <button class="wood-btn btn-wood-yes" onclick="replyEco('Да')">Буду</button>
+                        <button class="wood-btn btn-wood-no" onclick="replyEco('Нет')">Не смогу</button>
+                    </div>
+                    <div class="wood-status" id="eco-status"></div>
+                </div>
+                
+                <div class="footer-note">До встречи!</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        function unwrapCard() { document.getElementById('screen-envelope').classList.remove('active'); document.getElementById('screen-main').classList.add('active'); }
+        function replyEco(ans) { const s = document.getElementById('eco-status'); s.style.display = 'block'; s.innerHTML = ans === 'Да' ? "Благодарим! С нетерпением ждем нашей встречи! 🌿" : "Очень жаль. Спасибо, что предупредили."; }
+        
+        const weddingTime = new Date("Sep 20, 2027 14:00:00").getTime();
+        function calcTime() {
+            const current = new Date().getTime(); const diff = weddingTime - current;
+            if (diff <= 0) { document.querySelector(".timer-row").innerHTML = "<div>Торжество уже идет! ❤️</div>"; return; }
+            const d = Math.floor(diff/(1000*60*60*24)), h = Math.floor((diff%(1000*60*60*24))/(1000*60*60)), m = Math.floor((diff%(1000*60))/(1000*60)), s = Math.floor((diff%(1000*60))/1000);
+            document.getElementById("eco-d").innerText = String(d).padStart(2,'0'); document.getElementById("eco-h").innerText = String(h).padStart(2,'0'); document.getElementById("eco-m").innerText = String(m).padStart(2,'0'); document.getElementById("eco-s").innerText = String(s).padStart(2,'0');
+        }
+        setInterval(calcTime, 1000); calcTime();
+
+        // Укрупненные и более выразительные элементы падающих спецэффектов
+        const ecoSymbols = ['✦', '✨', '🍁', '🍃', '✧'];
+        function spawnEcoParticle() {
+            const space = document.getElementById('forest-space'); if(!space) return;
+            const item = document.createElement('div'); item.className = 'leaf-particle'; item.innerText = ecoSymbols[Math.floor(Math.random()*ecoSymbols.length)];
+            item.style.left = Math.random() * 100 + 'vw'; 
+            
+            // Увеличили размер частиц
+            item.style.fontSize = (Math.random()*8+16)+'px'; 
+            
+            const duration = Math.random() * 3 + 4; item.style.animationDuration = duration + 's';
+            
+            // Чередуем более яркие льняные и золотисто-зеленые оттенки
+            if(Math.random() > 0.5) {
+                item.style.color = '#eaddca';
+            } else {
+                item.style.color = '#c2b69d';
+            }
+            
+            space.appendChild(item); setTimeout(() => { item.remove(); }, duration * 1000);
+        }
+        setInterval(spawnEcoParticle, 300); // Сделали появление чуть чаще
+    </script>
+</body>
+</html>
